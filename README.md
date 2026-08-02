@@ -2,15 +2,9 @@
 
 A FastAPI service for pricing European options (Black-Scholes analytic +
 Monte Carlo simulation) with Redis-backed caching, plus a moving-average
-crossover backtester.
+crossover backtester. This contains tests that check numerical correctness
+against known references
 
-## Why this exists
-
-Most portfolio "finance" projects are a Jupyter notebook. This is the same
-quantitative content (Black-Scholes, Monte Carlo, backtesting, Sharpe/drawdown)
-wrapped as an actual service: a REST API, a caching layer with a real
-cache-hit path, containerized, with tests that check numerical correctness
-against known references — not just "does it run."
 
 ## Architecture
 
@@ -80,7 +74,7 @@ curl -X POST http://localhost:8000/price/black-scholes \
   -d '{"spot": 100, "strike": 100, "time_to_expiry": 1, "risk_free_rate": 0.05, "volatility": 0.2, "option_type": "call"}'
 ```
 
-## Known limitations / roadmap
+## Known limitations
 
 - European options only (no early exercise / American options).
 - No live market data feed — pricing takes explicit parameters, backtest uses
